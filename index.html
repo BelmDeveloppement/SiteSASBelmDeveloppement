@@ -91,6 +91,8 @@
         .formation-card ul li::before { content: '✓'; color: var(--secondary); font-weight: 700; margin-right: 0.5rem; }
         .formation-card .tag { display: inline-block; background: var(--secondary); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 1rem; text-transform: uppercase; letter-spacing: 1px; }
         
+        .formation-card .card-hint { font-size: 0.85rem; color: #555; font-style: italic; margin-top: 1rem; }
+        .formation-card .card-cta { margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem; }
         .legal-notice { max-width: 800px; margin: 3rem auto 0; text-align: center; font-size: 0.9rem; color: #777; font-style: italic; border-top: 1px solid #ddd; padding-top: 1.5rem; }
 
         /* SEMINAIRES RESIDENTIEL */
@@ -129,6 +131,13 @@
         .gites-pole-features { list-style: none; margin-top: 2rem; }
         .gites-pole-features li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); }
         .gites-pole-features li::before { content: '◆'; color: var(--secondary); font-size: 0.8rem; }
+        .gites-pole-visual { display: flex; flex-direction: column; gap: 1.5rem; }
+        .gites-pole-visual .site-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1.8rem 2rem; border-radius: 12px; }
+        .gites-pole-visual .site-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .gites-pole-visual h4 { color: var(--secondary); font-size: 1.4rem; margin-bottom: 0.2rem; }
+        .gites-pole-visual .site-sub { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 0.8rem; }
+        .gites-pole-visual p { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; }
+        .gites-pole-visual .btn { align-self: center; }
 
         /* BONS CADEAUX */
         .gites-offers { background: var(--light); }
@@ -344,6 +353,7 @@
                     <div class="formation-icon">🔒</div>
                     <h4>Cybersécurité</h4>
                     <p>Sensibilisation et formation technique pour protéger votre entreprise.</p>
+                    <p class="card-hint">Chaque ligne ci-dessous est une formation distincte :</p>
                     <ul>
                         <li>Sensibilisation à la cybersécurité</li>
                         <li>Sécurité des réseaux locaux</li>
@@ -355,6 +365,8 @@
                         <li>Analyse de risques EBIOS-RM</li>
                         <li>Contrôle d'accès aux données</li>
                     </ul>
+                    <p class="card-hint">Vous avez un besoin spécifique ? Nous construisons aussi des formations sur mesure.</p>
+                    <a href="#contact" data-objet="formation-entreprise" class="btn btn-primary card-cta">Exprimer un besoin spécifique</a>
                 </div>
                 <div class="formation-card">
                     <div class="formation-icon">🤖</div>
@@ -383,6 +395,18 @@
                     </ul>
                     <a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem;">Accéder à la boutique</a>
                 </div>
+                <div class="formation-card">
+                    <div class="formation-icon">🛠️</div>
+                    <h4>Formation sur Mesure</h4>
+                    <p>Des cours conçus pour vos équipes, sur les thématiques de votre choix.</p>
+                    <ul>
+                        <li>Cours créés sur mesure, sur les thématiques que vous nous soumettez</li>
+                        <li>Contenus et durée adaptés à vos objectifs et à votre public</li>
+                        <li>Possibilité de venir avec votre propre formateur</li>
+                        <li>En distanciel, dans vos locaux ou en résidentiel dans les Gîtes BEL'M</li>
+                    </ul>
+                    <a href="#contact" data-objet="formation-entreprise" class="btn btn-primary card-cta">Exprimer un besoin spécifique</a>
+                </div>
             </div>
         </div>
 
@@ -398,6 +422,7 @@
                     <div class="formation-icon">🔒</div>
                     <h4>Cybersécurité</h4>
                     <p>Modules adaptés au niveau académique et aux futurs professionnels.</p>
+                    <p class="card-hint">Chaque ligne ci-dessous est une formation distincte :</p>
                     <ul>
                         <li>Introduction à la sécurité organisationnelle</li>
                         <li>Introduction à la sécurité technique</li>
@@ -408,6 +433,8 @@
                         <li>Normes de sécurité</li>
                         <li>Politique et schéma directeur sécurité</li>
                     </ul>
+                    <p class="card-hint">Vous avez un besoin spécifique ? Nous construisons aussi des formations sur mesure.</p>
+                    <a href="#contact" data-objet="formation-ecole" class="btn btn-primary card-cta">Exprimer un besoin spécifique</a>
                 </div>
                 <div class="formation-card">
                     <div class="formation-icon">💼</div>
@@ -513,34 +540,33 @@
             <div class="seminaires-formulas">
                 <div class="formula-card">
                     <h4>Formule Entreprise</h4>
-                    <div class="duration">2 jours / 1 nuit</div>
+                    <div class="duration">D'une demi-journée à plusieurs jours</div>
                     <p>Séminaire d'entreprise ou team building avec formation et détente.</p>
                     <ul>
-                        <li>Formation cybersécurité ou IA (8h)</li>
+                        <li>Formation cybersécurité ou IA, durée adaptée à vos besoins</li>
                         <li>Hébergement en chalet entier</li>
                         <li>Repas inclus (petit-déj, déjeuner, dîner)</li>
                         <li>Accès équipements détente (sauna, piscine)</li>
                         <li>Activité cohésion au choix</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Entreprise" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule Entreprise" class="btn">Demander un devis</a>
                 </div>
                 <div class="formula-card">
                     <h4>Formule École</h4>
-                    <div class="duration">3 jours / 2 nuits</div>
                     <p>Immersion académique intensive pour étudiants et enseignants.</p>
                     <ul>
-                        <li>Formation spécialisée (12h)</li>
+                        <li>Formation spécialisée</li>
                         <li>Hébergement complet (gîtes individuels ou chalet entier)</li>
                         <li>Pension complète</li>
                         <li>Accès équipements détente</li>
                         <li>Soirée team building</li>
                         <li>Encadrement pédagogique continu</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule École" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule École" class="btn">Demander un devis</a>
                 </div>
                 <div class="formula-card">
                     <h4>Formule Sur Mesure</h4>
-                    <div class="duration">À la carte</div>
+                    <div class="duration">D'une demi-journée à plusieurs jours</div>
                     <p>Construisons ensemble le séminaire parfait pour vos besoins.</p>
                     <ul>
                         <li>Formation personnalisée</li>
@@ -550,12 +576,14 @@
                         <li>Budget optimisé</li>
                         <li>Accompagnement dédié</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Sur Mesure" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule Sur Mesure" class="btn">Demander un devis</a>
                 </div>
             </div>
 
+            <p style="text-align: center; margin-top: 2.5rem; color: rgba(255,255,255,0.85);">Entreprises (séminaires et formations en résidentiel) : jusqu'à <strong style="color: var(--secondary);">9 participants hébergés</strong> (9 lits répartis dans 5 chambres).</p>
+
             <div style="text-align: center; margin-top: 3rem;">
-                <a href="#contact" class="btn btn-primary">Organiser mon séminaire →</a>
+                <a href="#contact" data-objet="seminaire" class="btn btn-primary">Organiser mon séminaire →</a>
             </div>
         </div>
     </section>
@@ -574,27 +602,26 @@
                     Le pôle Gîtes BEL'M est dédié à l'acquisition, la gestion et la valorisation de biens immobiliers locatifs, 
                     avec une expertise particulière dans l'exploitation de gîtes de groupe de standing dans les Hautes-Vosges (La Bresse et Fresse-sur-Moselle).
                 </p>
-                <p>
-                    Chaque bien est sélectionné avec soin et géré dans une logique de rendement pérenne, d'entretien rigoureux et de qualité de service pour nos hôtes.
-                </p>
                 <ul class="gites-pole-features">
                     <li>Gestion locative professionnelle et suivi administratif</li>
                     <li>Exploitation de gîtes de caractère haut de gamme</li>
                     <li>Entretien, maintenance et amélioration continue du patrimoine</li>
-                    <li>Optimisation fiscale et stratégie patrimoniale à long terme</li>
                 </ul>
             </div>
-            <div class="gites-pole-visual fade-in" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem; margin-bottom: 1rem;">🏔️</div>
-                    <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Hautes-Vosges</h4>
-                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">La Bresse & Fresse-sur-Moselle</p>
+            <div class="gites-pole-visual fade-in">
+                <div class="site-card">
+                    <div class="site-icon">🏔️</div>
+                    <h4>La Bresse</h4>
+                    <p class="site-sub">Chalet du Brabant · Hautes-Vosges</p>
+                    <p>4 gîtes individuels (de 2 à 7 personnes), ou le chalet entier privatisé jusqu'à 15 personnes. Sauna extérieur, salle de sport.</p>
                 </div>
-                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem; margin-bottom: 1rem;">📈</div>
-                    <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Valorisation</h4>
-                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Stratégie patrimoniale long terme</p>
+                <div class="site-card">
+                    <div class="site-icon">🏊</div>
+                    <h4>Fresse-sur-Moselle</h4>
+                    <p class="site-sub">BEL'M Amiral · Hautes-Vosges</p>
+                    <p>Chalet de 430 m² jusqu'à 15 personnes, avec piscine intérieure chauffée, sauna et billard.</p>
                 </div>
+                <a href="#gites-offers" class="btn btn-primary">Voir les séjours et bons cadeaux</a>
             </div>
         </div>
         <div class="gites-usages fade-in">
@@ -641,7 +668,7 @@
             </div>
 
             <h3 style="text-align: center; color: var(--primary); margin-bottom: 0.5rem;">Nos formules de bons cadeaux — Tout inclus</h3>
-            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Tarifs calculés sur la base de <strong>2 nuits en haute saison (WE et fériés)</strong>, avec linge et ménage inclus pour la capacité maximale de chaque gîte.</p>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Tarifs calculés sur la base de <strong>2 nuits</strong>, avec linge et ménage inclus pour la capacité maximale de chaque gîte.</p>
             
             <!-- GÎTES INDIVIDUELS -->
             <h4 style="text-align: center; color: var(--accent); margin: 2rem 0 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">🏡 Gîtes individuels — La Bresse</h4>
@@ -649,78 +676,78 @@
                 <div class="gift-card">
                     <h4>BEL'M1</h4>
                     <div class="capacity">Jusqu'à 2 personnes</div>
-                    <div class="price">290 €</div>
+                    <div class="price">330 €</div>
                     <p>Séjour cosy pour un couple au cœur du chalet de La Bresse.</p>
                     <div>
-                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🧖 Sauna extérieur</span>
                         <span class="equipment">🎯 Baby-foot</span>
                         <span class="equipment">🎲 Jeux de société</span>
                     </div>
                     <div class="details">
                         <strong>✓ Détail tout compris :</strong><br>
-                        • Location 2 nuits : 200 €<br>
+                        • Location 2 nuits : 240 €<br>
                         • Forfait ménage : 60 €<br>
                         • Linge (2 pers. × 15 €) : 30 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M1" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M1" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
                     <h4>BEL'M2</h4>
                     <div class="capacity">Jusqu'à 2 personnes</div>
-                    <div class="price">290 €</div>
+                    <div class="price">330 €</div>
                     <p>Séjour cosy pour un couple au cœur du chalet de La Bresse.</p>
                     <div>
-                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🧖 Sauna extérieur</span>
                         <span class="equipment">🎯 Baby-foot</span>
                         <span class="equipment">🎲 Jeux de société</span>
                     </div>
                     <div class="details">
                         <strong>✓ Détail tout compris :</strong><br>
-                        • Location 2 nuits : 200 €<br>
+                        • Location 2 nuits : 240 €<br>
                         • Forfait ménage : 60 €<br>
                         • Linge (2 pers. × 15 €) : 30 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M2" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M2" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
                     <h4>BEL'M3</h4>
                     <div class="capacity">Jusqu'à 6 personnes</div>
-                    <div class="price">680 €</div>
+                    <div class="price">720 €</div>
                     <p>Séjour famille ou amis avec espace détente et vue montagne.</p>
                     <div>
-                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🧖 Sauna extérieur</span>
                         <span class="equipment">🔥 Poêle à bois</span>
                         <span class="equipment">🎯 Baby-foot</span>
                         <span class="equipment">🎯 Fléchettes</span>
                     </div>
                     <div class="details">
                         <strong>✓ Détail tout compris :</strong><br>
-                        • Location 2 nuits : 440 €<br>
+                        • Location 2 nuits : 480 €<br>
                         • Forfait ménage : 150 €<br>
                         • Linge (6 pers. × 15 €) : 90 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M3" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M3" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
                     <h4>BEL'M4</h4>
                     <div class="capacity">Jusqu'à 7 personnes</div>
-                    <div class="price">555 €</div>
+                    <div class="price">595 €</div>
                     <p>Séjour famille élargie ou petit groupe au cœur des Hautes-Vosges.</p>
                     <div>
-                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🧖 Sauna extérieur</span>
                         <span class="equipment">🎯 Baby-foot</span>
                         <span class="equipment">🎲 Jeux de société</span>
                     </div>
                     <div class="details">
                         <strong>✓ Détail tout compris :</strong><br>
-                        • Location 2 nuits : 360 €<br>
+                        • Location 2 nuits : 400 €<br>
                         • Forfait ménage : 90 €<br>
                         • Linge (7 pers. × 15 €) : 105 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M4" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M4" class="btn">Demander ce bon</a>
                 </div>
             </div>
 
@@ -732,10 +759,9 @@
                 <div class="gift-card premium">
                     <h4>Chalet Entier — La Bresse</h4>
                     <div class="capacity">Jusqu'à 15 personnes • 4 gîtes combinés</div>
-                    <div class="price">1 495 €</div>
+                    <div class="price">1 575 €</div>
                     <p>Privatisation complète du chalet du Brabant avec vue imprenable sur la vallée.</p>
                     <div>
-                        <span class="equipment">🧖 Sauna intérieur</span>
                         <span class="equipment">🧖 Sauna extérieur</span>
                         <span class="equipment">💪 Salle de sport</span>
                         <span class="equipment">🎯 Baby-foot</span>
@@ -743,12 +769,12 @@
                     </div>
                     <div class="details">
                         <strong>✓ Détail tout compris :</strong><br>
-                        • Location 2 nuits : 1 000 €<br>
+                        • Location 2 nuits : 1 080 €<br>
                         • Forfait ménage : 270 €<br>
                         • Linge (15 pers. × 15 €) : 225 €<br>
                         <em style="color: var(--primary);">⚠️ Sans piscine</em>
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - Chalet Entier La Bresse" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : Chalet Entier La Bresse" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card premium">
@@ -770,13 +796,13 @@
                         • Linge (15 pers. × 15 €) : 225 €<br>
                         <em style="color: var(--primary);">✓ Avec piscine</em>
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M Amiral Fresse" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M Amiral Fresse" class="btn">Demander ce bon</a>
                 </div>
             </div>
 
             <div class="pricing-note">
                 <strong>📋 Informations importantes :</strong><br>
-                • Les tarifs ci-dessus sont calculés sur la base de <strong>2 nuits en haute saison (WE et fériés)</strong>, <strong>linge et ménage inclus</strong> pour la capacité maximale de chaque gîte.<br>
+                • Les tarifs ci-dessus sont calculés sur la base de <strong>2 nuits</strong>, <strong>linge et ménage inclus</strong> pour la capacité maximale de chaque gîte.<br>
                 • <strong>Taxes de séjour</strong> en sus, à régler sur place.<br>
                 • Le bon cadeau est valable sans date : le bénéficiaire choisit son séjour selon nos disponibilités.<br>
                 • Pour une durée supérieure ou une capacité réduite, contactez-nous pour un devis personnalisé.<br>
@@ -850,6 +876,7 @@
                         <label>Message</label>
                         <textarea placeholder="Décrivez votre demande..." required></textarea>
                     </div>
+                    <p style="font-size: 0.8rem; color: #666; margin-bottom: 1rem;">Vos données sont utilisées uniquement pour répondre à votre demande. Pour en savoir plus et exercer vos droits, consultez notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
                     <button type="submit" class="form-submit">Envoyer le message</button>
                 </form>
             </div>
@@ -869,7 +896,11 @@
             <dt>TVA intracommunautaire</dt><dd>FR72 106 940 968</dd>
             <dt>Immatriculation</dt><dd>RCS Nancy, le 01/07/2026</dd>
             <dt>Code NAF / APE</dt><dd>8559A (formation continue d'adultes)</dd>
+            <dt>Président</dt><dd>Jean-Marc Misert</dd>
             <dt>Directeur de la publication</dt><dd>Jean-Marc Misert</dd>
+            <dt>Gîtes BEL'M</dt><dd>Exploités par BEL'M, société civile au capital de 1 600 €, RCS Nancy 943 982 736, siège : Villers-lès-Nancy, gérant : Jean-Marc Misert</dd>
+            <dt>Crédits photo</dt><dd>SAS BEL'M DEVELOPPEMENT</dd>
+            <dt>Hébergeur</dt><dd>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis</dd>
         </dl>
     </section>
 
@@ -909,8 +940,9 @@
                 <h4>Légal</h4>
                 <ul>
                     <li><a href="#mentions-legales">Mentions légales</a></li>
-                    <li><a href="#">Politique de confidentialité</a></li>
-                    <li><a href="#">CGV / CGU</a></li>
+                    <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                    <li><a href="cgu.html">CGU</a></li>
+                    <li><a href="cgv.html">CGV</a></li>
                 </ul>
             </div>
         </div>
@@ -939,10 +971,34 @@
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
 
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
+        // Chaque bouton menant au formulaire préremplit l'objet (et parfois le message) ;
+        // le visiteur peut ensuite les modifier librement.
+        const contactForm = document.getElementById('contactForm');
+        const objetSelect = contactForm.querySelector('select');
+        const messageArea = contactForm.querySelector('textarea');
+        let lastPrefill = '';
+        document.querySelectorAll('a[data-objet]').forEach(link => {
+            link.addEventListener('click', () => {
+                objetSelect.value = link.dataset.objet;
+                const msg = link.dataset.message ? link.dataset.message + '\n\n' : '';
+                // On ne remplace le message que s'il est vide ou encore égal au dernier préremplissage
+                if (messageArea.value.trim() === '' || messageArea.value === lastPrefill) {
+                    messageArea.value = msg;
+                    lastPrefill = msg;
+                }
+            });
+        });
+
+        // Sans service d'envoi pour l'instant : le formulaire ouvre la messagerie du visiteur,
+        // avec l'objet, le nom, l'e-mail et le message déjà remplis.
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            alert('Merci pour votre message ! Nous vous recontacterons à l\'adresse jean-marc.misert@laposte.net dans les plus brefs délais.');
-            e.target.reset();
+            const nom = contactForm.querySelector('input[type="text"]').value.trim();
+            const email = contactForm.querySelector('input[type="email"]').value.trim();
+            const objet = objetSelect.options[objetSelect.selectedIndex].text;
+            const sujet = objet + ' - ' + nom;
+            const corps = messageArea.value.trim() + '\n\n' + nom + '\n' + email;
+            window.location.href = 'mailto:jean-marc.misert@laposte.net?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
         });
     </script>
 </body>
