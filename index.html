@@ -91,6 +91,8 @@
         .formation-card ul li::before { content: '✓'; color: var(--secondary); font-weight: 700; margin-right: 0.5rem; }
         .formation-card .tag { display: inline-block; background: var(--secondary); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 1rem; text-transform: uppercase; letter-spacing: 1px; }
         
+        .formation-card .card-hint { font-size: 0.85rem; color: #555; font-style: italic; margin-top: 1rem; }
+        .formation-card .card-cta { margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem; }
         .legal-notice { max-width: 800px; margin: 3rem auto 0; text-align: center; font-size: 0.9rem; color: #777; font-style: italic; border-top: 1px solid #ddd; padding-top: 1.5rem; }
 
         /* SEMINAIRES RESIDENTIEL */
@@ -344,6 +346,7 @@
                     <div class="formation-icon">🔒</div>
                     <h4>Cybersécurité</h4>
                     <p>Sensibilisation et formation technique pour protéger votre entreprise.</p>
+                    <p class="card-hint">Chaque ligne ci-dessous est une formation distincte :</p>
                     <ul>
                         <li>Sensibilisation à la cybersécurité</li>
                         <li>Sécurité des réseaux locaux</li>
@@ -355,6 +358,8 @@
                         <li>Analyse de risques EBIOS-RM</li>
                         <li>Contrôle d'accès aux données</li>
                     </ul>
+                    <p class="card-hint">Vous avez un besoin spécifique ? Nous construisons aussi des formations sur mesure.</p>
+                    <a href="#contact" data-objet="formation-entreprise" class="btn btn-primary card-cta">Exprimer un besoin spécifique</a>
                 </div>
                 <div class="formation-card">
                     <div class="formation-icon">🤖</div>
@@ -398,6 +403,7 @@
                     <div class="formation-icon">🔒</div>
                     <h4>Cybersécurité</h4>
                     <p>Modules adaptés au niveau académique et aux futurs professionnels.</p>
+                    <p class="card-hint">Chaque ligne ci-dessous est une formation distincte :</p>
                     <ul>
                         <li>Introduction à la sécurité organisationnelle</li>
                         <li>Introduction à la sécurité technique</li>
@@ -408,6 +414,8 @@
                         <li>Normes de sécurité</li>
                         <li>Politique et schéma directeur sécurité</li>
                     </ul>
+                    <p class="card-hint">Vous avez un besoin spécifique ? Nous construisons aussi des formations sur mesure.</p>
+                    <a href="#contact" data-objet="formation-ecole" class="btn btn-primary card-cta">Exprimer un besoin spécifique</a>
                 </div>
                 <div class="formation-card">
                     <div class="formation-icon">💼</div>
@@ -942,6 +950,14 @@
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
+
+        // Les liens « besoin spécifique » préremplissent l'objet du formulaire de contact
+        document.querySelectorAll('a[data-objet]').forEach(link => {
+            link.addEventListener('click', () => {
+                const select = document.querySelector('#contactForm select');
+                if (select) select.value = link.dataset.objet;
+            });
+        });
 
         document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
