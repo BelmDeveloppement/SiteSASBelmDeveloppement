@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEL'M DEVELOPPEMENT — Formation & Gîtes de Caractère</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1a2a4a;
+            --secondary: #c9a84c;
+            --accent: #2c4a7c;
+            --light: #f8f6f2;
+            --dark: #0d1b2a;
+            --text: #333;
+            --white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        /* NAVIGATION */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(26, 42, 74, 0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 2rem; transition: all 0.3s ease; }
+        nav.scrolled { padding: 0.7rem 2rem; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--secondary); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--secondary); }
+        .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .menu-toggle span { width: 25px; height: 2px; background: var(--white); transition: 0.3s; }
+
+        /* HERO */
+        .hero { height: 100vh; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
+        .hero-content { position: relative; z-index: 1; padding: 2rem; }
+        .hero h1 { font-size: 3.5rem; color: var(--white); margin-bottom: 1rem; letter-spacing: 3px; text-transform: uppercase; animation: fadeInDown 1s ease; }
+        .hero h1 span { color: var(--secondary); }
+        .hero .tagline { font-size: 1.3rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-weight: 300; letter-spacing: 2px; animation: fadeInUp 1s ease 0.3s both; }
+        .hero .subtitle { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 700px; margin: 0 auto 3rem; animation: fadeInUp 1s ease 0.5s both; }
+        .hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.7s both; }
+        .btn { padding: 1rem 2.5rem; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; border-radius: 3px; transition: all 0.3s ease; font-weight: 600; display: inline-block; text-align: center; }
+        .btn-primary { background: var(--secondary); color: var(--dark); border: 2px solid var(--secondary); }
+        .btn-primary:hover { background: transparent; color: var(--secondary); transform: translateY(-2px); box-shadow: 0 5px 20px rgba(201, 168, 76, 0.3); }
+        .btn-secondary { background: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background: var(--white); color: var(--primary); transform: translateY(-2px); }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 3px; }
+        .section-header .divider { width: 60px; height: 3px; background: var(--secondary); margin: 1rem auto; }
+        .section-header p { color: #666; max-width: 700px; margin: 0 auto; font-size: 1.1rem; }
+
+        /* ABOUT */
+        .about { background: var(--light); }
+        .about-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .about-text p { margin-bottom: 1.5rem; color: #555; line-height: 1.8; }
+        .company-diagram { background: var(--white); padding: 3rem; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; }
+        .company-diagram .top-entity { background: var(--primary); color: var(--white); padding: 1.5rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 2rem; }
+        .company-diagram .connector { width: 2px; height: 30px; background: var(--secondary); margin: 0 auto; }
+        .company-diagram .branches { display: flex; gap: 2rem; justify-content: center; margin-top: 1rem; }
+        .branch { background: var(--light); padding: 1.5rem; border-radius: 8px; border: 2px solid var(--secondary); flex: 1; }
+        .branch h4 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem; }
+        .branch p { font-size: 0.85rem; color: #666; }
+
+        /* FORMATION */
+        .formation { background: var(--white); }
+        .formation-intro { max-width: 900px; margin: 0 auto 3rem; text-align: center; }
+        .formation-intro p { color: #555; font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        .formation-price { background: var(--secondary); color: var(--dark); padding: 1.5rem 2rem; border-radius: 8px; display: inline-block; font-size: 1.2rem; font-weight: 700; margin-top: 1rem; }
+        
+        .formation-block { max-width: 1200px; margin: 0 auto 4rem; }
+        .formation-block-title { text-align: center; margin-bottom: 2rem; }
+        .formation-block-title h3 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; }
+        .formation-block-title p { color: #666; font-size: 1rem; }
+        
+        .formation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .formation-card { background: var(--light); padding: 2.5rem; border-radius: 12px; text-align: center; transition: all 0.3s ease; border: 1px solid transparent; position: relative; overflow: hidden; }
+        .formation-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--secondary); transform: scaleX(0); transition: transform 0.3s; }
+        .formation-card:hover::before { transform: scaleX(1); }
+        .formation-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); border-color: var(--secondary); }
+        .formation-icon { width: 70px; height: 70px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.8rem; }
+        .formation-card h4 { color: var(--primary); margin-bottom: 1rem; font-size: 1.2rem; }
+        .formation-card p { color: #666; font-size: 0.95rem; line-height: 1.7; }
+        .formation-card ul { list-style: none; text-align: left; margin-top: 1rem; }
+        .formation-card ul li { padding: 0.5rem 0; color: #555; font-size: 0.9rem; border-bottom: 1px solid #ddd; }
+        .formation-card ul li::before { content: '✓'; color: var(--secondary); font-weight: 700; margin-right: 0.5rem; }
+        .formation-card .tag { display: inline-block; background: var(--secondary); color: var(--dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .legal-notice { max-width: 800px; margin: 3rem auto 0; text-align: center; font-size: 0.9rem; color: #777; font-style: italic; border-top: 1px solid #ddd; padding-top: 1.5rem; }
+
+        /* SEMINAIRES RESIDENTIEL */
+        .seminaires { background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%); color: var(--white); }
+        .seminaires .section-header h2 { color: var(--white); }
+        .seminaires .section-header p { color: rgba(255,255,255,0.8); }
+        .seminaires-content { max-width: 1200px; margin: 0 auto; }
+        .seminaires-intro { text-align: center; margin-bottom: 3rem; }
+        .seminaires-intro p { color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto; }
+        
+        .seminaires-benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .benefit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center; transition: all 0.3s; }
+        .benefit-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+        .benefit-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .benefit-card h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.8rem; }
+        .benefit-card p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.6; }
+        
+        .seminaires-formulas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .formula-card { background: var(--white); color: var(--text); padding: 2.5rem; border-radius: 12px; text-align: center; transition: all 0.3s; border: 2px solid transparent; }
+        .formula-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); border-color: var(--secondary); }
+        .formula-card h4 { color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; }
+        .formula-card .duration { background: var(--secondary); color: var(--dark); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 1rem; }
+        .formula-card ul { list-style: none; text-align: left; margin-top: 1rem; }
+        .formula-card ul li { padding: 0.5rem 0; color: #555; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+        .formula-card ul li::before { content: '✓'; color: var(--secondary); font-weight: 700; margin-right: 0.5rem; }
+        .formula-card .btn { margin-top: 1.5rem; background: var(--primary); color: var(--white); border: none; }
+        .formula-card .btn:hover { background: var(--secondary); color: var(--dark); }
+
+        /* GÎTES BEL'M */
+        .gites-pole { background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%); color: var(--white); }
+        .gites-pole .section-header h2 { color: var(--white); }
+        .gites-pole .section-header p { color: rgba(255,255,255,0.7); }
+        .gites-pole-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .gites-pole-info h3 { font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--secondary); }
+        .gites-pole-info p { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; line-height: 1.8; }
+        .gites-pole-features { list-style: none; margin-top: 2rem; }
+        .gites-pole-features li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); }
+        .gites-pole-features li::before { content: '◆'; color: var(--secondary); font-size: 0.8rem; }
+
+        /* BONS CADEAUX */
+        .gites-offers { background: var(--light); }
+        .gites-content { max-width: 1200px; margin: 0 auto; }
+        .gites-cta { background: var(--white); padding: 3rem; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 2px solid var(--secondary); text-align: center; margin-bottom: 3rem; }
+        .gites-cta h3 { color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem; }
+        .gites-cta p { color: #666; margin-bottom: 2rem; }
+        
+        .gift-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .gift-card { background: var(--primary); color: var(--white); padding: 2rem; border-radius: 12px; text-align: center; position: relative; overflow: hidden; transition: transform 0.3s; }
+        .gift-card:hover { transform: translateY(-5px); }
+        .gift-card::before { content: '🎁'; position: absolute; top: 10px; right: 10px; font-size: 2rem; opacity: 0.2; }
+        .gift-card h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .gift-card .capacity { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 1rem; font-style: italic; }
+        .gift-card .price { font-size: 2rem; font-weight: 700; margin: 1rem 0; color: var(--secondary); }
+        .gift-card p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.6; }
+        .gift-card .details { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 1rem; line-height: 1.8; text-align: left; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 6px; }
+        .gift-card .details strong { color: var(--secondary); }
+        .gift-card .equipment { display: inline-block; background: rgba(201, 168, 76, 0.2); color: var(--secondary); padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; margin: 0.2rem; font-weight: 600; }
+        .gift-card .btn { margin-top: 1.5rem; background: var(--secondary); color: var(--dark); border: none; font-size: 0.85rem; padding: 0.8rem 1.5rem; display: inline-block; }
+        .gift-card .btn:hover { background: var(--white); }
+        
+        .gift-card.premium { background: linear-gradient(135deg, var(--secondary) 0%, #b8943d 100%); color: var(--dark); }
+        .gift-card.premium h4 { color: var(--dark); font-size: 1.3rem; }
+        .gift-card.premium .capacity { color: rgba(0,0,0,0.7); }
+        .gift-card.premium .price { color: var(--dark); }
+        .gift-card.premium p { color: rgba(0,0,0,0.8); }
+        .gift-card.premium .details { background: rgba(0,0,0,0.1); color: rgba(0,0,0,0.8); }
+        .gift-card.premium .details strong { color: var(--primary); }
+        .gift-card.premium .equipment { background: rgba(26, 42, 74, 0.2); color: var(--primary); }
+        .gift-card.premium .btn { background: var(--primary); color: var(--white); }
+        .gift-card.premium .btn:hover { background: var(--dark); }
+        .gift-card.premium::before { content: '⭐'; opacity: 0.3; }
+
+        .pricing-note { text-align: center; margin-top: 3rem; font-size: 0.9rem; color: #555; background: var(--white); padding: 2rem; border-radius: 8px; border-left: 4px solid var(--secondary); }
+        .pricing-note strong { color: var(--primary); }
+
+        /* CONTACT */
+        .contact { background: var(--white); }
+        .contact-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .contact-info p { color: #555; margin-bottom: 2rem; line-height: 1.8; }
+        .contact-details { list-style: none; }
+        .contact-details li { padding: 1rem 0; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid #eee; }
+        .contact-details .icon-circle { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 1rem; flex-shrink: 0; }
+        .contact-form { background: var(--light); padding: 2.5rem; border-radius: 12px; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--primary); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 6px; font-size: 1rem; transition: border-color 0.3s; font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--secondary); }
+        .form-group textarea { height: 120px; resize: vertical; }
+        .form-submit { background: var(--primary); color: var(--white); padding: 1rem 3rem; border: none; border-radius: 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; font-weight: 600; width: 100%; }
+        .form-submit:hover { background: var(--secondary); color: var(--dark); transform: translateY(-2px); }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 4rem 2rem 2rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-col h4 { color: var(--white); margin-bottom: 1.5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-col p { line-height: 1.8; font-size: 0.9rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; font-size: 0.9rem; }
+        .footer-col ul li a:hover { color: var(--secondary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; font-size: 0.85rem; }
+        .footer-bottom span { color: var(--secondary); }
+
+        /* ANIMATIONS & RESPONSIVE */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid, .gites-pole-content, .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--primary); flex-direction: column; padding: 2rem; gap: 1rem; }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: flex; }
+            .company-diagram .branches { flex-direction: column; }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; letter-spacing: 2px; }
+            section { padding: 4rem 1.5rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">BEL'M <span>DEVELOPPEMENT</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#societe">La Société</a></li>
+                <li><a href="#formation">Formation</a></li>
+                <li><a href="#seminaires">Séminaires</a></li>
+                <li><a href="#gites-pole">Gîtes BEL'M</a></li>
+                <li><a href="#gites-offers">Bons Cadeaux</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>BEL'M <span>DEVELOPPEMENT</span></h1>
+            <p class="tagline">Formation & Patrimoine Immobilier</p>
+            <p class="subtitle">
+                Une vision stratégique à 360° : former les talents de demain avec des méthodes innovantes, 
+                et valoriser un patrimoine immobilier d'exception à travers nos gîtes dans les Vosges.
+            </p>
+            <div class="hero-buttons">
+                <a href="#formation" class="btn btn-primary">Nos Formations</a>
+                <a href="#seminaires" class="btn btn-secondary">Séminaires en Résidentiel</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIETE -->
+    <section class="about" id="societe">
+        <div class="section-header">
+            <h2>Notre Société</h2>
+            <div class="divider"></div>
+            <p>Une structure pilotée avec vision, reliant pédagogie et immobilier</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <h3>BEL'M DEVELOPPEMENT, des activités complémentaires</h3>
+                <p>
+                    BEL'M DEVELOPPEMENT pilote deux pôles d'activité stratégiques et complémentaires. 
+                    D'un côté, un pôle formation qui intervient auprès des universités, écoles et entreprises 
+                    avec des formats innovants. De l'autre, un pôle immobilier dédié à l'exploitation et la gestion 
+                    de gîtes de caractère à travers l'entité Gîtes BEL'M.
+                </p>
+                <p>
+                    Cette double expertise nous permet de créer de la valeur sur le long terme, 
+                    en accompagnant la montée en compétences des acteurs économiques tout en 
+                    constituant et gérant un patrimoine immobilier de qualité.
+                </p>
+            </div>
+            <div class="about-visual fade-in">
+                <div class="company-diagram">
+                    <div class="top-entity">BEL'M DEVELOPPEMENT</div>
+                    <div class="connector"></div>
+                    <div class="branches">
+                        <div class="branch">
+                            <h4>🎓 Pôle Formation</h4>
+                            <p>Universités, écoles, entreprises & Serious Games</p>
+                        </div>
+                        <div class="branch">
+                            <h4>🏠 Gîtes BEL'M</h4>
+                            <p>Gestion de biens immobiliers et gîtes de caractère</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="formation" id="formation">
+        <div class="section-header">
+            <h2>Pôle Formation</h2>
+            <div class="divider"></div>
+            <p>Transmettre le savoir avec des formats adaptés : présentiel, distanciel, ludique et serious games</p>
+        </div>
+        
+        <div class="formation-intro fade-in">
+            <p>
+                BEL'M DEVELOPPEMENT propose des formations sur mesure en cybersécurité, intelligence artificielle et management, 
+                adaptées aux besoins spécifiques des entreprises comme des universités et écoles. 
+                Notre approche pédagogique combine retours d'expérience, exercices pratiques, mises en situation 
+                et méthode PBL (Problem-Based Learning).
+            </p>
+            <div class="formation-price">💰 Tarif : 200 € / heure de formation</div>
+        </div>
+
+        <!-- FORMATION ENTREPRISES -->
+        <div class="formation-block fade-in">
+            <div class="formation-block-title">
+                <h3>🏢 Formation pour les Entreprises</h3>
+                <p>Des modules conçus pour renforcer la sécurité et l'efficacité de vos équipes</p>
+            </div>
+            <div class="formation-grid">
+                <div class="formation-card">
+                    <div class="formation-icon">🔒</div>
+                    <h4>Cybersécurité</h4>
+                    <p>Sensibilisation et formation technique pour protéger votre entreprise.</p>
+                    <ul>
+                        <li>Sensibilisation à la cybersécurité</li>
+                        <li>Sécurité des réseaux locaux</li>
+                        <li>Google Hacking</li>
+                        <li>Chiffrement des données</li>
+                        <li>MITRE ATT&CK et modélisation cyber</li>
+                        <li>Mesures de base en cybersécurité</li>
+                        <li>Conformité NIS2</li>
+                        <li>Analyse de risques EBIOS-RM</li>
+                        <li>Contrôle d'accès aux données</li>
+                    </ul>
+                </div>
+                <div class="formation-card">
+                    <div class="formation-icon">🤖</div>
+                    <h4>Intelligence Artificielle</h4>
+                    <p>Intégrer l'IA dans vos processus métier pour gagner en efficacité.</p>
+                    <ul>
+                        <li>Introduction à l'IA en entreprise</li>
+                        <li>Cas d'usage concrets par secteur</li>
+                        <li>Outils IA disponibles (OpenAI, Claude, etc.)</li>
+                        <li>Prompt engineering</li>
+                        <li>Automatisation des tâches répétitives</li>
+                        <li>Intégration IA dans les workflows</li>
+                        <li>Aspects éthiques et conformité</li>
+                        <li>Ateliers pratiques et mises en situation</li>
+                    </ul>
+                </div>
+                <div class="formation-card" style="border: 2px solid var(--secondary);">
+                    <div class="formation-icon">🎮</div>
+                    <h4>Serious Games</h4>
+                    <p>Apprentissage ludique et innovant pour vos équipes.</p>
+                    <ul>
+                        <li>Supports de formation gamifiés</li>
+                        <li>Simulations interactives</li>
+                        <li>Jeux sérieux sur mesure</li>
+                        <li>Engagement accru des apprenants</li>
+                    </ul>
+                    <a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem;">Accéder à la boutique</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMATION UNIVERSITES/ECOLES -->
+        <div class="formation-block fade-in">
+            <div class="formation-block-title">
+                <h3>🎓 Formation pour les Universités et Écoles</h3>
+                <p>Un accompagnement pédagogique complet pour les futurs professionnels</p>
+            </div>
+            <div class="formation-grid">
+                <div class="formation-card">
+                    <div class="formation-icon">🔒</div>
+                    <h4>Cybersécurité</h4>
+                    <p>Modules adaptés au niveau académique et aux futurs professionnels.</p>
+                    <ul>
+                        <li>Introduction à la sécurité organisationnelle</li>
+                        <li>Introduction à la sécurité technique</li>
+                        <li>Panorama des outils (Open Source, éditeurs)</li>
+                        <li>Environnement de l'entreprise et actualité</li>
+                        <li>Métiers de la sécurité informatique</li>
+                        <li>Dispositifs légaux et réglementaires</li>
+                        <li>Normes de sécurité</li>
+                        <li>Politique et schéma directeur sécurité</li>
+                    </ul>
+                </div>
+                <div class="formation-card">
+                    <div class="formation-icon">💼</div>
+                    <h4>Management</h4>
+                    <p>Développer les compétences managériales essentielles.</p>
+                    <ul>
+                        <li>Le cadre en entreprise</li>
+                        <li>Le cadre opérationnel</li>
+                        <li>Compétences comportementales</li>
+                        <li>Manager un projet, manager une équipe</li>
+                        <li>Évaluer et recruter</li>
+                        <li>Gestion des conflits</li>
+                        <li>Styles de management</li>
+                        <li>Exercices et mises en situation (PBL)</li>
+                    </ul>
+                </div>
+                <div class="formation-card">
+                    <div class="formation-icon">📚</div>
+                    <h4>Encadrement de Mémoire / Thèse</h4>
+                    <p>Accompagnement méthodologique pour les étudiants.</p>
+                    <ul>
+                        <li>Cadrage du mémoire ou de la thèse</li>
+                        <li>Définition des livrables</li>
+                        <li>Constitution de la bibliographie</li>
+                        <li>Gestion du temps</li>
+                        <li>Suivi collectif ou individuel</li>
+                        <li>Mises en situation</li>
+                        <li>Oraux blancs</li>
+                    </ul>
+                </div>
+                <div class="formation-card" style="border: 2px solid var(--secondary);">
+                    <div class="formation-icon">🎮</div>
+                    <h4>Serious Games</h4>
+                    <p>Outils pédagogiques ludiques pour l'enseignement.</p>
+                    <ul>
+                        <li>Supports de formation gamifiés</li>
+                        <li>Simulations interactives</li>
+                        <li>Jeux sérieux sur mesure</li>
+                        <li>Engagement accru des étudiants</li>
+                    </ul>
+                    <a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem;">Accéder à la boutique</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="legal-notice fade-in">
+            Déclaration d'activité enregistrée sous le numéro 44540507054. Cet enregistrement ne vaut pas agrément de l'État.
+        </div>
+    </section>
+
+    <!-- SEMINAIRES RESIDENTIEL -->
+    <section class="seminaires" id="seminaires">
+        <div class="section-header">
+            <h2>Séminaires & Formations en Résidentiel</h2>
+            <div class="divider"></div>
+            <p>La synergie unique entre formation d'excellence et cadre d'exception</p>
+        </div>
+        <div class="seminaires-content fade-in">
+            <div class="seminaires-intro">
+                <p>
+                    BEL'M DEVELOPPEMENT vous propose une offre unique : combiner vos formations avec un séjour 
+                    dans nos gîtes de caractère en Hautes-Vosges. Un cadre inspirant, des équipements premium 
+                    et une organisation clé en main pour des séminaires mémorables et productifs.
+                </p>
+            </div>
+
+            <h3 style="text-align: center; color: var(--secondary); margin-bottom: 2rem; font-size: 1.5rem;">Les avantages du résidentiel BEL'M</h3>
+            <div class="seminaires-benefits">
+                <div class="benefit-card">
+                    <div class="icon">🏔️</div>
+                    <h4>Cadre Inspirant</h4>
+                    <p>Hautes-Vosges, vue montagne, nature préservée. Un environnement propice à la créativité et à la concentration.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🧖</div>
+                    <h4>Équipements Premium</h4>
+                    <p>Sauna, piscine intérieure chauffée, baby-foot, billard. Des pauses régénérantes pour maintenir l'engagement.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🎯</div>
+                    <h4>Salles Modulables</h4>
+                    <p>Espaces de formation adaptés à tous les formats : cours, ateliers, travaux de groupe, présentations.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🤝</div>
+                    <h4>Cohésion d'Équipe</h4>
+                    <p>Activités outdoor (randonnée, ski, VTT, parapente) pour renforcer les liens et la dynamique de groupe.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🍽️</div>
+                    <h4>Restauration Locale</h4>
+                    <p>Partenaires fermes-auberges et traiteurs locaux pour une gastronomie vosgienne authentique.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="icon">🔑</div>
+                    <h4>Clé en Main</h4>
+                    <p>De la conception pédagogique à l'organisation logistique, nous gérons tout pour vous.</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; color: var(--secondary); margin: 3rem 0 2rem; font-size: 1.5rem;">Nos formules clés en main</h3>
+            <div class="seminaires-formulas">
+                <div class="formula-card">
+                    <h4>Formule Entreprise</h4>
+                    <div class="duration">2 jours / 1 nuit</div>
+                    <p>Séminaire d'entreprise ou team building avec formation et détente.</p>
+                    <ul>
+                        <li>Formation cybersécurité ou IA (8h)</li>
+                        <li>Hébergement en chalet entier</li>
+                        <li>Repas inclus (petit-déj, déjeuner, dîner)</li>
+                        <li>Accès équipements détente (sauna, piscine)</li>
+                        <li>Activité cohésion au choix</li>
+                    </ul>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Entreprise" class="btn">Demander un devis</a>
+                </div>
+                <div class="formula-card">
+                    <h4>Formule École</h4>
+                    <div class="duration">3 jours / 2 nuits</div>
+                    <p>Immersion académique intensive pour étudiants et enseignants.</p>
+                    <ul>
+                        <li>Formation spécialisée (12h)</li>
+                        <li>Hébergement complet (gîtes individuels ou chalet entier)</li>
+                        <li>Pension complète</li>
+                        <li>Accès équipements détente</li>
+                        <li>Soirée team building</li>
+                        <li>Encadrement pédagogique continu</li>
+                    </ul>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule École" class="btn">Demander un devis</a>
+                </div>
+                <div class="formula-card">
+                    <h4>Formule Sur Mesure</h4>
+                    <div class="duration">À la carte</div>
+                    <p>Construisons ensemble le séminaire parfait pour vos besoins.</p>
+                    <ul>
+                        <li>Formation personnalisée</li>
+                        <li>Durée et hébergement flexibles</li>
+                        <li>Restauration adaptée</li>
+                        <li>Activités au choix</li>
+                        <li>Budget optimisé</li>
+                        <li>Accompagnement dédié</li>
+                    </ul>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Sur Mesure" class="btn">Demander un devis</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#contact" class="btn btn-primary">Organiser mon séminaire →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GÎTES BEL'M -->
+    <section class="gites-pole" id="gites-pole">
+        <div class="section-header">
+            <h2>Gîtes BEL'M</h2>
+            <div class="divider"></div>
+            <p>Notre pôle dédié à la gestion et la valorisation du patrimoine immobilier locatif</p>
+        </div>
+        <div class="gites-pole-content">
+            <div class="gites-pole-info fade-in">
+                <h3>Un patrimoine immobilier géré avec exigence</h3>
+                <p>
+                    Le pôle Gîtes BEL'M est dédié à l'acquisition, la gestion et la valorisation de biens immobiliers locatifs, 
+                    avec une expertise particulière dans l'exploitation de gîtes de groupe de standing dans les Hautes-Vosges (La Bresse et Fresse-sur-Moselle).
+                </p>
+                <p>
+                    Chaque bien est sélectionné avec soin et géré dans une logique de rendement pérenne, d'entretien rigoureux et de qualité de service pour nos hôtes.
+                </p>
+                <ul class="gites-pole-features">
+                    <li>Gestion locative professionnelle et suivi administratif</li>
+                    <li>Exploitation de gîtes de caractère haut de gamme</li>
+                    <li>Entretien, maintenance et amélioration continue du patrimoine</li>
+                    <li>Optimisation fiscale et stratégie patrimoniale à long terme</li>
+                </ul>
+            </div>
+            <div class="gites-pole-visual fade-in" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🏔️</div>
+                    <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Hautes-Vosges</h4>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">La Bresse & Fresse-sur-Moselle</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📈</div>
+                    <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Valorisation</h4>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Stratégie patrimoniale long terme</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BONS CADEAUX -->
+    <section class="gites-offers" id="gites-offers">
+        <div class="section-header">
+            <h2>Bons Cadeaux & Séjours</h2>
+            <div class="divider"></div>
+            <p>Des séjours d'exception dans les Vosges, à offrir ou à s'offrir — tout compris</p>
+        </div>
+        <div class="gites-content fade-in">
+            <div class="gites-cta">
+                <h3>🎁 Le Principe du Bon Cadeau</h3>
+                <p>
+                    Offrez un moment de détente sans contrainte de date ! Le bon cadeau permet d'acheter 
+                    une prestation d'hébergement <strong>sans préciser de dates</strong>. 
+                    Le bénéficiaire choisira librement son séjour selon nos disponibilités.
+                    <br><em>(Durée minimale de réservation : 2 nuits consécutives)</em>
+                </p>
+                <a href="https://gites-belm.jimdosite.com/" target="_blank" class="btn btn-primary">Découvrir nos gîtes sur le site dédié →</a>
+            </div>
+
+            <h3 style="text-align: center; color: var(--primary); margin-bottom: 0.5rem;">Nos formules de bons cadeaux — Tout inclus</h3>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Tarifs calculés sur la base de <strong>2 nuits en haute saison (WE et fériés)</strong>, avec linge et ménage inclus pour la capacité maximale de chaque gîte.</p>
+            
+            <!-- GÎTES INDIVIDUELS -->
+            <h4 style="text-align: center; color: var(--accent); margin: 2rem 0 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">🏡 Gîtes individuels — La Bresse</h4>
+            <div class="gift-cards">
+                <div class="gift-card">
+                    <h4>BEL'M1</h4>
+                    <div class="capacity">Jusqu'à 2 personnes</div>
+                    <div class="price">290 €</div>
+                    <p>Séjour cosy pour un couple au cœur du chalet de La Bresse.</p>
+                    <div>
+                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎲 Jeux de société</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 200 €<br>
+                        • Forfait ménage : 60 €<br>
+                        • Linge (2 pers. × 15 €) : 30 €
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M1" class="btn">Demander ce bon</a>
+                </div>
+
+                <div class="gift-card">
+                    <h4>BEL'M2</h4>
+                    <div class="capacity">Jusqu'à 2 personnes</div>
+                    <div class="price">290 €</div>
+                    <p>Séjour cosy pour un couple au cœur du chalet de La Bresse.</p>
+                    <div>
+                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎲 Jeux de société</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 200 €<br>
+                        • Forfait ménage : 60 €<br>
+                        • Linge (2 pers. × 15 €) : 30 €
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M2" class="btn">Demander ce bon</a>
+                </div>
+
+                <div class="gift-card">
+                    <h4>BEL'M3</h4>
+                    <div class="capacity">Jusqu'à 6 personnes</div>
+                    <div class="price">680 €</div>
+                    <p>Séjour famille ou amis avec espace détente et vue montagne.</p>
+                    <div>
+                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🔥 Poêle à bois</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎯 Fléchettes</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 440 €<br>
+                        • Forfait ménage : 150 €<br>
+                        • Linge (6 pers. × 15 €) : 90 €
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M3" class="btn">Demander ce bon</a>
+                </div>
+
+                <div class="gift-card">
+                    <h4>BEL'M4</h4>
+                    <div class="capacity">Jusqu'à 7 personnes</div>
+                    <div class="price">555 €</div>
+                    <p>Séjour famille élargie ou petit groupe au cœur des Hautes-Vosges.</p>
+                    <div>
+                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎲 Jeux de société</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 360 €<br>
+                        • Forfait ménage : 90 €<br>
+                        • Linge (7 pers. × 15 €) : 105 €
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M4" class="btn">Demander ce bon</a>
+                </div>
+            </div>
+
+            <!-- CHALETS COMPLETS (Premium) -->
+            <h4 style="text-align: center; color: var(--secondary); margin: 4rem 0 1rem; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 2px;">⭐ Chalets entiers — Expérience Premium</h4>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Privatisation complète pour groupes jusqu'à 15 personnes.</p>
+            
+            <div class="gift-cards">
+                <div class="gift-card premium">
+                    <h4>Chalet Entier — La Bresse</h4>
+                    <div class="capacity">Jusqu'à 15 personnes • 4 gîtes combinés</div>
+                    <div class="price">1 495 €</div>
+                    <p>Privatisation complète du chalet du Brabant avec vue imprenable sur la vallée.</p>
+                    <div>
+                        <span class="equipment">🧖 Sauna intérieur</span>
+                        <span class="equipment">🧖 Sauna extérieur</span>
+                        <span class="equipment">💪 Salle de sport</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎯 Fléchettes</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 1 000 €<br>
+                        • Forfait ménage : 270 €<br>
+                        • Linge (15 pers. × 15 €) : 225 €<br>
+                        <em style="color: var(--primary);">⚠️ Sans piscine</em>
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - Chalet Entier La Bresse" class="btn">Demander ce bon</a>
+                </div>
+
+                <div class="gift-card premium">
+                    <h4>BEL'M Amiral — Fresse-sur-Moselle</h4>
+                    <div class="capacity">Jusqu'à 15 personnes • Chalet 430 m²</div>
+                    <div class="price">2 095 €</div>
+                    <p>Expérience haut de gamme avec piscine intérieure chauffée et vue panoramique.</p>
+                    <div>
+                        <span class="equipment">🏊 Piscine intérieure chauffée</span>
+                        <span class="equipment">🧖 Sauna</span>
+                        <span class="equipment">🎱 Billard</span>
+                        <span class="equipment">🎯 Baby-foot</span>
+                        <span class="equipment">🎬 Cinéma (bientôt)</span>
+                    </div>
+                    <div class="details">
+                        <strong>✓ Détail tout compris :</strong><br>
+                        • Location 2 nuits : 1 600 €<br>
+                        • Forfait ménage : 270 €<br>
+                        • Linge (15 pers. × 15 €) : 225 €<br>
+                        <em style="color: var(--primary);">✓ Avec piscine</em>
+                    </div>
+                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M Amiral Fresse" class="btn">Demander ce bon</a>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                <strong>📋 Informations importantes :</strong><br>
+                • Les tarifs ci-dessus sont calculés sur la base de <strong>2 nuits en haute saison (WE et fériés)</strong>, <strong>linge et ménage inclus</strong> pour la capacité maximale de chaque gîte.<br>
+                • <strong>Taxes de séjour</strong> en sus, à régler sur place.<br>
+                • Le bon cadeau est valable sans date : le bénéficiaire choisit son séjour selon nos disponibilités.<br>
+                • Pour une durée supérieure ou une capacité réduite, contactez-nous pour un devis personnalisé.<br>
+                • <strong>Draps et serviettes obligatoires</strong> : le forfait linge (15 €/pers.) est inclus dans les prix affichés.
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Contact</h2>
+            <div class="divider"></div>
+            <p>Échangeons sur vos projets de formation, d'immobilier ou de séjour</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <h3>Restons en contact</h3>
+                <p>
+                    Que vous soyez une université, une école, une entreprise souhaitant mettre en place des formations 
+                    ou organiser un séminaire en résidentiel, ou que vous ayez une question relative à nos gîtes BEL'M, 
+                    n'hésitez pas à nous contacter.
+                </p>
+                <ul class="contact-details">
+                    <li>
+                        <div class="icon-circle">✉</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            <span>jean-marc.misert@laposte.net</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-circle">☎</div>
+                        <div>
+                            <strong>Téléphone</strong><br>
+                            <span>06 82 66 79 08</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon-circle">📍</div>
+                        <div>
+                            <strong>Siège social</strong><br>
+                            <span>65 rue de la carrière, 54600 VILLERS LES NANCY</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="contact-form fade-in">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Votre nom</label>
+                        <input type="text" placeholder="Nom et prénom" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="votre@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Objet</label>
+                        <select required>
+                            <option value="">Sélectionnez un objet</option>
+                            <option value="formation-entreprise">Formation Entreprise (Cybersécurité / IA)</option>
+                            <option value="formation-ecole">Formation Université / École</option>
+                            <option value="seminaire">Séminaire en Résidentiel</option>
+                            <option value="seriousgame">Achat de Serious Games</option>
+                            <option value="gites">Gîtes BEL'M — Réservation ou Bon Cadeau</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Décrivez votre demande..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Envoyer le message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>BEL'M DEVELOPPEMENT</h4>
+                <p>
+                    Société pilotant un pôle formation (universités, écoles, entreprises, serious games) 
+                    et un pôle immobilier dédié à l'exploitation de gîtes de caractère (Gîtes BEL'M). 
+                    Vision stratégique, exigence et création de valeur durable.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#societe">La Société</a></li>
+                    <li><a href="#formation">Formation</a></li>
+                    <li><a href="#seminaires">Séminaires</a></li>
+                    <li><a href="#gites-pole">Gîtes BEL'M</a></li>
+                    <li><a href="#gites-offers">Bons Cadeaux</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Activités</h4>
+                <ul>
+                    <li><a href="#formation">Formation & Serious Games</a></li>
+                    <li><a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank">Boutique en ligne</a></li>
+                    <li><a href="#seminaires">Séminaires en Résidentiel</a></li>
+                    <li><a href="https://gites-belm.jimdosite.com/" target="_blank">Location de Gîtes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Légal</h4>
+                <ul>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">CGV / CGU</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <span>BEL'M DEVELOPPEMENT</span>. Tous droits réservés. | Gîtes BEL'M</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Merci pour votre message ! Nous vous recontacterons à l\'adresse jean-marc.misert@laposte.net dans les plus brefs délais.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
