@@ -33,11 +33,13 @@
         .menu-toggle span { width: 25px; height: 2px; background: var(--white); transition: 0.3s; }
 
         /* HERO */
-        .hero { height: 100vh; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+        .hero { min-height: 100vh; padding: 6rem 0 3rem; background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 50%, var(--accent) 100%); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
         .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
         .hero-content { position: relative; z-index: 1; padding: 2rem; }
         .hero h1 { font-size: 3.5rem; color: var(--white); margin-bottom: 1rem; letter-spacing: 3px; text-transform: uppercase; animation: fadeInDown 1s ease; }
         .hero h1 span { color: var(--secondary); }
+        .hero h1.hero-logo { margin: 0 auto 2rem; width: min(720px, 90vw); background: #fefefe; border-radius: 16px; padding: 1.2rem 1.5rem; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+        .hero h1.hero-logo img { display: block; width: 100%; height: auto; }
         .hero .tagline { font-size: 1.3rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-weight: 300; letter-spacing: 2px; animation: fadeInUp 1s ease 0.3s both; }
         .hero .subtitle { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 700px; margin: 0 auto 3rem; animation: fadeInUp 1s ease 0.5s both; }
         .hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; animation: fadeInUp 1s ease 0.7s both; }
@@ -269,8 +271,7 @@
     <!-- HERO -->
     <section class="hero" id="accueil">
         <div class="hero-content">
-            <h1>BEL'M <span>DEVELOPPEMENT</span></h1>
-            <p class="tagline">Formation & Patrimoine Immobilier</p>
+            <h1 class="hero-logo"><img src="images/logo-belm-developpement.webp" width="1400" height="763" alt="BEL'M DEVELOPPEMENT : immobilier, formation professionnelle, jeux pédagogiques"></h1>
             <p class="subtitle">
                 Une vision stratégique à 360° : former les talents de demain avec des méthodes innovantes, 
                 et valoriser un patrimoine immobilier d'exception à travers nos gîtes dans les Vosges.
