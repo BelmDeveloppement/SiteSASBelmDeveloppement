@@ -183,6 +183,14 @@
         .form-submit { background: var(--primary); color: var(--white); padding: 1rem 3rem; border: none; border-radius: 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; font-weight: 600; width: 100%; }
         .form-submit:hover { background: var(--secondary); color: var(--dark); transform: translateY(-2px); }
 
+        /* MENTIONS LEGALES */
+        .mentions-legales { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; }
+        .mentions-legales h2 { margin-bottom: 1.5rem; }
+        .mentions-legales dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.7rem 1.5rem; line-height: 1.6; }
+        .mentions-legales dt { font-weight: 600; color: var(--primary); }
+        .mentions-legales dd { margin: 0; }
+        @media (max-width: 600px) { .mentions-legales dl { grid-template-columns: 1fr; gap: 0.2rem; } .mentions-legales dt { margin-top: 0.8rem; } }
+
         /* FOOTER */
         footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 4rem 2rem 2rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
@@ -813,6 +821,23 @@
         </div>
     </section>
 
+    <!-- MENTIONS LEGALES -->
+    <section class="mentions-legales" id="mentions-legales">
+        <h2>Mentions légales</h2>
+        <dl>
+            <dt>Raison sociale</dt><dd>BEL'M DEVELOPPEMENT</dd>
+            <dt>Forme juridique</dt><dd>SAS, société par actions simplifiée</dd>
+            <dt>Capital</dt><dd>1 000 €</dd>
+            <dt>Siège</dt><dd>Villers-lès-Nancy (Meurthe-et-Moselle)</dd>
+            <dt>SIREN</dt><dd>106 940 968</dd>
+            <dt>SIRET (siège)</dt><dd>106 940 968 00014</dd>
+            <dt>TVA intracommunautaire</dt><dd>FR72 106 940 968</dd>
+            <dt>Immatriculation</dt><dd>RCS Nancy, le 01/07/2026</dd>
+            <dt>Code NAF / APE</dt><dd>8559A (formation continue d'adultes)</dd>
+            <dt>Directeur de la publication</dt><dd>Jean-Marc Misert</dd>
+        </dl>
+    </section>
+
     <!-- FOOTER -->
     <footer>
         <div class="footer-grid">
@@ -848,7 +873,7 @@
             <div class="footer-col">
                 <h4>Légal</h4>
                 <ul>
-                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#mentions-legales">Mentions légales</a></li>
                     <li><a href="#">Politique de confidentialité</a></li>
                     <li><a href="#">CGV / CGU</a></li>
                 </ul>
