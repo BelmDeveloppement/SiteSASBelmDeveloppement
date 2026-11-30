@@ -183,6 +183,24 @@
         .form-submit { background: var(--primary); color: var(--white); padding: 1rem 3rem; border: none; border-radius: 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s; font-weight: 600; width: 100%; }
         .form-submit:hover { background: var(--secondary); color: var(--dark); transform: translateY(-2px); }
 
+        /* MENTIONS LEGALES */
+        .mentions-legales { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; }
+        .mentions-legales h2 { margin-bottom: 1.5rem; }
+        .mentions-legales dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.7rem 1.5rem; line-height: 1.6; }
+        .mentions-legales dt { font-weight: 600; color: var(--primary); }
+        .mentions-legales dd { margin: 0; }
+        @media (max-width: 600px) { .mentions-legales dl { grid-template-columns: 1fr; gap: 0.2rem; } .mentions-legales dt { margin-top: 0.8rem; } }
+
+        /* FORMATS & USAGES */
+        .formats { font-size: 0.95rem; opacity: 0.85; margin-top: 0.6rem; }
+        .gites-usages { max-width: 1100px; margin: 3rem auto 0; }
+        .usages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .usage-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; }
+        .usage-card h4 { color: var(--secondary); margin-bottom: 1rem; font-size: 1.2rem; }
+        .usage-card ul { list-style: none; }
+        .usage-card li { margin-bottom: 0.5rem; color: rgba(255,255,255,0.8); }
+        @media (max-width: 700px) { .usages-grid { grid-template-columns: 1fr; } }
+
         /* FOOTER */
         footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 4rem 2rem 2rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
@@ -319,6 +337,7 @@
             <div class="formation-block-title">
                 <h3>🏢 Formation pour les Entreprises</h3>
                 <p>Des modules conçus pour renforcer la sécurité et l'efficacité de vos équipes</p>
+                <p class="formats"><strong>Formats :</strong> en distanciel · dans les locaux de votre entreprise · en résidentiel dans les Gîtes BEL'M</p>
             </div>
             <div class="formation-grid">
                 <div class="formation-card">
@@ -372,6 +391,7 @@
             <div class="formation-block-title">
                 <h3>🎓 Formation pour les Universités et Écoles</h3>
                 <p>Un accompagnement pédagogique complet pour les futurs professionnels</p>
+                <p class="formats"><strong>Formats :</strong> en distanciel · au sein de votre école ou université</p>
             </div>
             <div class="formation-grid">
                 <div class="formation-card">
@@ -452,6 +472,7 @@
                     dans nos gîtes de caractère en Hautes-Vosges. Un cadre inspirant, des équipements premium 
                     et une organisation clé en main pour des séminaires mémorables et productifs.
                 </p>
+                <p><strong style="color: var(--secondary);">La synergie BEL'M :</strong> formation et hébergement se combinent dans un même séjour. Une entreprise peut venir en séminaire en autonomie, ou suivre une formation en résidentiel encadrée par BEL'M DEVELOPPEMENT.</p>
             </div>
 
             <h3 style="text-align: center; color: var(--secondary); margin-bottom: 2rem; font-size: 1.5rem;">Les avantages du résidentiel BEL'M</h3>
@@ -573,6 +594,28 @@
                     <div style="font-size: 2rem; margin-bottom: 1rem;">📈</div>
                     <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Valorisation</h4>
                     <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">Stratégie patrimoniale long terme</p>
+                </div>
+            </div>
+        </div>
+        <div class="gites-usages fade-in">
+            <h3 style="text-align: center; color: var(--secondary); margin-bottom: 2rem; font-size: 1.5rem;">Des gîtes pour tous les usages</h3>
+            <div class="usages-grid">
+                <div class="usage-card">
+                    <h4>🏢 Pour les entreprises</h4>
+                    <ul>
+                        <li>Séminaires en autonomie</li>
+                        <li>Formations en résidentiel avec BEL'M DEVELOPPEMENT</li>
+                    </ul>
+                </div>
+                <div class="usage-card">
+                    <h4>🌲 Pour tout public</h4>
+                    <ul>
+                        <li>Vacances en famille ou entre amis</li>
+                        <li>Stages de sport (randonnée, VTT, ski)</li>
+                        <li>Stages de yoga et bien-être</li>
+                        <li>Réunions familiales</li>
+                        <li>Bons cadeaux</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -813,6 +856,23 @@
         </div>
     </section>
 
+    <!-- MENTIONS LEGALES -->
+    <section class="mentions-legales" id="mentions-legales">
+        <h2>Mentions légales</h2>
+        <dl>
+            <dt>Raison sociale</dt><dd>BEL'M DEVELOPPEMENT</dd>
+            <dt>Forme juridique</dt><dd>SAS, société par actions simplifiée</dd>
+            <dt>Capital</dt><dd>1 000 €</dd>
+            <dt>Siège</dt><dd>Villers-lès-Nancy (Meurthe-et-Moselle)</dd>
+            <dt>SIREN</dt><dd>106 940 968</dd>
+            <dt>SIRET (siège)</dt><dd>106 940 968 00014</dd>
+            <dt>TVA intracommunautaire</dt><dd>FR72 106 940 968</dd>
+            <dt>Immatriculation</dt><dd>RCS Nancy, le 01/07/2026</dd>
+            <dt>Code NAF / APE</dt><dd>8559A (formation continue d'adultes)</dd>
+            <dt>Directeur de la publication</dt><dd>Jean-Marc Misert</dd>
+        </dl>
+    </section>
+
     <!-- FOOTER -->
     <footer>
         <div class="footer-grid">
@@ -848,7 +908,7 @@
             <div class="footer-col">
                 <h4>Légal</h4>
                 <ul>
-                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#mentions-legales">Mentions légales</a></li>
                     <li><a href="#">Politique de confidentialité</a></li>
                     <li><a href="#">CGV / CGU</a></li>
                 </ul>
