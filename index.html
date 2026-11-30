@@ -131,6 +131,13 @@
         .gites-pole-features { list-style: none; margin-top: 2rem; }
         .gites-pole-features li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.9); }
         .gites-pole-features li::before { content: '◆'; color: var(--secondary); font-size: 0.8rem; }
+        .gites-pole-visual { display: flex; flex-direction: column; gap: 1.5rem; }
+        .gites-pole-visual .site-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1.8rem 2rem; border-radius: 12px; }
+        .gites-pole-visual .site-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .gites-pole-visual h4 { color: var(--secondary); font-size: 1.4rem; margin-bottom: 0.2rem; }
+        .gites-pole-visual .site-sub { color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 0.8rem; }
+        .gites-pole-visual p { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.6; }
+        .gites-pole-visual .btn { align-self: center; }
 
         /* BONS CADEAUX */
         .gites-offers { background: var(--light); }
@@ -604,12 +611,20 @@
                     <li>Entretien, maintenance et amélioration continue du patrimoine</li>
                 </ul>
             </div>
-            <div class="gites-pole-visual fade-in" style="display: grid; grid-template-columns: 1fr; align-content: center; gap: 1.5rem;">
-                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 2rem; margin-bottom: 1rem;">🏔️</div>
-                    <h4 style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;">Hautes-Vosges</h4>
-                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem;">La Bresse & Fresse-sur-Moselle</p>
+            <div class="gites-pole-visual fade-in">
+                <div class="site-card">
+                    <div class="site-icon">🏔️</div>
+                    <h4>La Bresse</h4>
+                    <p class="site-sub">Chalet du Brabant · Hautes-Vosges</p>
+                    <p>4 gîtes individuels (de 2 à 7 personnes), ou le chalet entier privatisé jusqu'à 15 personnes. Saunas intérieur et extérieur, salle de sport.</p>
                 </div>
+                <div class="site-card">
+                    <div class="site-icon">🏊</div>
+                    <h4>Fresse-sur-Moselle</h4>
+                    <p class="site-sub">BEL'M Amiral · Hautes-Vosges</p>
+                    <p>Chalet de 430 m² jusqu'à 15 personnes, avec piscine intérieure chauffée, sauna et billard.</p>
+                </div>
+                <a href="#gites-offers" class="btn btn-primary">Voir les séjours et bons cadeaux</a>
             </div>
         </div>
         <div class="gites-usages fade-in">
