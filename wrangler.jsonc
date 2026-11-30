@@ -1,0 +1,8 @@
+{
+  // Worker Cloudflare « site » : publie index.html (site statique)
+  "name": "site",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "."
+  }
+}
