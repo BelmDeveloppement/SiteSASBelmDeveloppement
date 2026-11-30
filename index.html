@@ -549,7 +549,7 @@
                         <li>Accès équipements détente (sauna, piscine)</li>
                         <li>Activité cohésion au choix</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Entreprise" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule Entreprise" class="btn">Demander un devis</a>
                 </div>
                 <div class="formula-card">
                     <h4>Formule École</h4>
@@ -562,7 +562,7 @@
                         <li>Soirée team building</li>
                         <li>Encadrement pédagogique continu</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule École" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule École" class="btn">Demander un devis</a>
                 </div>
                 <div class="formula-card">
                     <h4>Formule Sur Mesure</h4>
@@ -576,14 +576,14 @@
                         <li>Budget optimisé</li>
                         <li>Accompagnement dédié</li>
                     </ul>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de devis - Formule Sur Mesure" class="btn">Demander un devis</a>
+                    <a href="#contact" data-objet="seminaire" data-message="Demande de devis : Formule Sur Mesure" class="btn">Demander un devis</a>
                 </div>
             </div>
 
             <p style="text-align: center; margin-top: 2.5rem; color: rgba(255,255,255,0.85);">Formation en résidentiel : jusqu'à <strong style="color: var(--secondary);">9 participants hébergés</strong> (9 lits répartis dans 5 chambres).</p>
 
             <div style="text-align: center; margin-top: 3rem;">
-                <a href="#contact" class="btn btn-primary">Organiser mon séminaire →</a>
+                <a href="#contact" data-objet="seminaire" class="btn btn-primary">Organiser mon séminaire →</a>
             </div>
         </div>
     </section>
@@ -692,7 +692,7 @@
                         • Forfait ménage : 60 €<br>
                         • Linge (2 pers. × 15 €) : 30 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M1" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M1" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
@@ -711,7 +711,7 @@
                         • Forfait ménage : 60 €<br>
                         • Linge (2 pers. × 15 €) : 30 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M2" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M2" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
@@ -731,7 +731,7 @@
                         • Forfait ménage : 150 €<br>
                         • Linge (6 pers. × 15 €) : 90 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M3" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M3" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card">
@@ -750,7 +750,7 @@
                         • Forfait ménage : 90 €<br>
                         • Linge (7 pers. × 15 €) : 105 €
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M4" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M4" class="btn">Demander ce bon</a>
                 </div>
             </div>
 
@@ -777,7 +777,7 @@
                         • Linge (15 pers. × 15 €) : 225 €<br>
                         <em style="color: var(--primary);">⚠️ Sans piscine</em>
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - Chalet Entier La Bresse" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : Chalet Entier La Bresse" class="btn">Demander ce bon</a>
                 </div>
 
                 <div class="gift-card premium">
@@ -799,7 +799,7 @@
                         • Linge (15 pers. × 15 €) : 225 €<br>
                         <em style="color: var(--primary);">✓ Avec piscine</em>
                     </div>
-                    <a href="mailto:jean-marc.misert@laposte.net?subject=Demande de Bon Cadeau - BEL'M Amiral Fresse" class="btn">Demander ce bon</a>
+                    <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M Amiral Fresse" class="btn">Demander ce bon</a>
                 </div>
             </div>
 
@@ -971,18 +971,34 @@
         }, { threshold: 0.1 });
         fadeElements.forEach(el => observer.observe(el));
 
-        // Les liens « besoin spécifique » préremplissent l'objet du formulaire de contact
+        // Chaque bouton menant au formulaire préremplit l'objet (et parfois le message) ;
+        // le visiteur peut ensuite les modifier librement.
+        const contactForm = document.getElementById('contactForm');
+        const objetSelect = contactForm.querySelector('select');
+        const messageArea = contactForm.querySelector('textarea');
+        let lastPrefill = '';
         document.querySelectorAll('a[data-objet]').forEach(link => {
             link.addEventListener('click', () => {
-                const select = document.querySelector('#contactForm select');
-                if (select) select.value = link.dataset.objet;
+                objetSelect.value = link.dataset.objet;
+                const msg = link.dataset.message ? link.dataset.message + '\n\n' : '';
+                // On ne remplace le message que s'il est vide ou encore égal au dernier préremplissage
+                if (messageArea.value.trim() === '' || messageArea.value === lastPrefill) {
+                    messageArea.value = msg;
+                    lastPrefill = msg;
+                }
             });
         });
 
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
+        // Sans service d'envoi pour l'instant : le formulaire ouvre la messagerie du visiteur,
+        // avec l'objet, le nom, l'e-mail et le message déjà remplis.
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            alert('Merci pour votre message ! Nous vous recontacterons à l\'adresse jean-marc.misert@laposte.net dans les plus brefs délais.');
-            e.target.reset();
+            const nom = contactForm.querySelector('input[type="text"]').value.trim();
+            const email = contactForm.querySelector('input[type="email"]').value.trim();
+            const objet = objetSelect.options[objetSelect.selectedIndex].text;
+            const sujet = objet + ' - ' + nom;
+            const corps = messageArea.value.trim() + '\n\n' + nom + '\n' + email;
+            window.location.href = 'mailto:jean-marc.misert@laposte.net?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
         });
     </script>
 </body>
