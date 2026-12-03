@@ -81,6 +81,7 @@
         .formation-block-title p { color: #666; font-size: 1rem; }
         
         .formation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .formation-grid-single { grid-template-columns: minmax(0, 420px); justify-content: center; }
         .formation-card { background: var(--light); padding: 2.5rem; border-radius: 12px; text-align: center; transition: all 0.3s ease; border: 1px solid transparent; position: relative; overflow: hidden; }
         .formation-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--secondary); transform: scaleX(0); transition: transform 0.3s; }
         .formation-card:hover::before { transform: scaleX(1); }
@@ -105,7 +106,9 @@
         .seminaires-intro { text-align: center; margin-bottom: 3rem; }
         .seminaires-intro p { color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto; }
         
-        .seminaires-benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .seminaires-benefits { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-bottom: 3rem; }
+        .seminaires-benefits .benefit-card { flex: 0 1 calc((100% - 6rem) / 4); min-width: 250px; }
+        @media (max-width: 600px) { .seminaires-benefits .benefit-card { flex-basis: 100%; min-width: 0; } }
         .benefit-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 2rem; border-radius: 12px; text-align: center; transition: all 0.3s; }
         .benefit-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
         .benefit-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
@@ -150,6 +153,10 @@
         
         .gift-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
         .gift-card { background: var(--primary); color: var(--white); padding: 2rem; border-radius: 12px; text-align: center; position: relative; overflow: hidden; transition: transform 0.3s; }
+        @media (min-width: 969px) {
+            .gift-cards-individuels { grid-template-columns: repeat(3, 1fr); }
+            .gift-cards-individuels .gift-card-centre { grid-column: 2; }
+        }
         .gift-card:hover { transform: translateY(-5px); }
         .gift-card::before { content: '🎁'; position: absolute; top: 10px; right: 10px; font-size: 2rem; opacity: 0.2; }
         .gift-card h4 { color: var(--secondary); font-size: 1.2rem; margin-bottom: 0.5rem; }
@@ -279,6 +286,7 @@
             <div class="hero-buttons">
                 <a href="#formation" class="btn btn-primary">Nos Formations</a>
                 <a href="#seminaires" class="btn btn-secondary">Séminaires en Résidentiel</a>
+                <a href="https://gites-belm.jimdosite.com/" target="_blank" class="btn btn-secondary">Louer nos gîtes →</a>
             </div>
         </div>
     </section>
@@ -384,18 +392,6 @@
                         <li>Ateliers pratiques et mises en situation</li>
                     </ul>
                 </div>
-                <div class="formation-card" style="border: 2px solid var(--secondary);">
-                    <div class="formation-icon">🎮</div>
-                    <h4>Serious Games</h4>
-                    <p>Apprentissage ludique et innovant pour vos équipes.</p>
-                    <ul>
-                        <li>Supports de formation gamifiés</li>
-                        <li>Simulations interactives</li>
-                        <li>Jeux sérieux sur mesure</li>
-                        <li>Engagement accru des apprenants</li>
-                    </ul>
-                    <a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem;">Accéder à la boutique</a>
-                </div>
                 <div class="formation-card">
                     <div class="formation-icon">🛠️</div>
                     <h4>Formation sur Mesure</h4>
@@ -466,15 +462,25 @@
                         <li>Oraux blancs</li>
                     </ul>
                 </div>
+            </div>
+        </div>
+
+        <!-- SERIOUS GAMES -->
+        <div class="formation-block fade-in">
+            <div class="formation-block-title">
+                <h3>🎮 Serious Games</h3>
+                <p>Des outils pédagogiques ludiques, pour les entreprises comme pour les écoles et universités</p>
+            </div>
+            <div class="formation-grid formation-grid-single">
                 <div class="formation-card" style="border: 2px solid var(--secondary);">
                     <div class="formation-icon">🎮</div>
                     <h4>Serious Games</h4>
-                    <p>Outils pédagogiques ludiques pour l'enseignement.</p>
+                    <p>Apprentissage ludique et innovant pour vos équipes et vos étudiants.</p>
                     <ul>
                         <li>Supports de formation gamifiés</li>
                         <li>Simulations interactives</li>
                         <li>Jeux sérieux sur mesure</li>
-                        <li>Engagement accru des étudiants</li>
+                        <li>Engagement accru des apprenants</li>
                     </ul>
                     <a href="https://www.printerstudio.fr/sell/belm-developpement" target="_blank" class="btn btn-primary" style="margin-top: 1rem; padding: 0.8rem 1.5rem; font-size: 0.8rem;">Accéder à la boutique</a>
                 </div>
@@ -669,11 +675,11 @@
             </div>
 
             <h3 style="text-align: center; color: var(--primary); margin-bottom: 0.5rem;">Nos formules de bons cadeaux — Tout inclus</h3>
-            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Tarifs calculés sur la base de <strong>2 nuits</strong>, avec linge et ménage inclus pour la capacité maximale de chaque gîte.</p>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Tarifs calculés sur la base de <strong>2 nuits</strong>, avec linge, ménage et taxes de séjour inclus pour la capacité maximale de chaque gîte.</p>
             
             <!-- GÎTES INDIVIDUELS -->
             <h4 style="text-align: center; color: var(--accent); margin: 2rem 0 1rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">🏡 Gîtes individuels — La Bresse</h4>
-            <div class="gift-cards">
+            <div class="gift-cards gift-cards-individuels">
                 <div class="gift-card">
                     <h4>BEL'M1</h4>
                     <div class="capacity">Jusqu'à 2 personnes</div>
@@ -732,7 +738,7 @@
                     <a href="#contact" data-objet="gites" data-message="Demande de bon cadeau : BEL'M3" class="btn">Demander ce bon</a>
                 </div>
 
-                <div class="gift-card">
+                <div class="gift-card gift-card-centre">
                     <h4>BEL'M4</h4>
                     <div class="capacity">Jusqu'à 7 personnes</div>
                     <div class="price">595 €</div>
@@ -804,9 +810,8 @@
             <div class="pricing-note">
                 <strong>📋 Informations importantes :</strong><br>
                 • Les tarifs ci-dessus sont calculés sur la base de <strong>2 nuits</strong>, <strong>linge et ménage inclus</strong> pour la capacité maximale de chaque gîte.<br>
-                • <strong>Taxes de séjour</strong> en sus, à régler sur place.<br>
+                • <strong>Taxes de séjour incluses</strong> dans le prix.<br>
                 • Le bon cadeau est valable sans date : le bénéficiaire choisit son séjour selon nos disponibilités.<br>
-                • Pour une durée supérieure ou une capacité réduite, contactez-nous pour un devis personnalisé.<br>
                 • <strong>Draps et serviettes obligatoires</strong> : le forfait linge (15 €/pers.) est inclus dans les prix affichés.
             </div>
         </div>
